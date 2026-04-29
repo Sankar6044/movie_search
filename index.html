@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Gravity Movies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Canvas for Stars/Particles -->
+    <canvas id="space-canvas"></canvas>
+
+    <!-- Header & Controls -->
+    <header class="app-header">
+        <div class="logo">
+            <h1>NO<span class="neon-text">GRAV</span></h1>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+            <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+    </header>
+
+    <main class="container">
+        <!-- Floating Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search the galaxy for movies..." autocomplete="off">
+                <button id="search-btn" class="glow-on-hover">Explore</button>
+                <div id="search-suggestions" class="suggestions glass-panel hidden">
+                    <!-- Suggestions appended via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Orbit Animation -->
+        <div id="loader" class="loader-container hidden">
+            <div class="orbit">
+                <div class="planet"></div>
+                <div class="moon-orbit">
+                    <div class="moon"></div>
+                </div>
+            </div>
+            <p>Scanning the multiverse...</p>
+        </div>
+
+        <!-- Movie Grid -->
+        <section class="movie-grid" id="movie-grid">
+            <!-- Movie Card 1 -->
+            <div class="movie-card floating glass-panel">
+                <div class="card-image">
+                    <img src="assets/poster_cyberpunk_1777436968440.png" alt="Neon Genesis">
+                    <div class="rating">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        8.9
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h2 class="title">Neon Genesis</h2>
+                    <p class="year">2084</p>
+                </div>
+            </div>
+
+            <!-- Movie Card 2 -->
+            <div class="movie-card floating glass-panel animation-delay-1">
+                <div class="card-image">
+                    <img src="assets/poster_space_1777436987687.png" alt="Void Walker">
+                    <div class="rating">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        9.2
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h2 class="title">Void Walker</h2>
+                    <p class="year">2156</p>
+                </div>
+            </div>
+
+            <!-- Movie Card 3 -->
+            <div class="movie-card floating glass-panel animation-delay-2">
+                <div class="card-image">
+                    <img src="assets/poster_alien_1777437004834.png" alt="Flora Exotica">
+                    <div class="rating">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        7.8
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h2 class="title">Flora Exotica</h2>
+                    <p class="year">2042</p>
+                </div>
+            </div>
+            
+            <!-- Movie Card 4 (Reuse image 1 for grid completion) -->
+            <div class="movie-card floating glass-panel animation-delay-3">
+                <div class="card-image">
+                    <img src="assets/poster_cyberpunk_1777436968440.png" alt="Synapse Break">
+                    <div class="rating">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        8.1
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h2 class="title">Synapse Break</h2>
+                    <p class="year">2099</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
